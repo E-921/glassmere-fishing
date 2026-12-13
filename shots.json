@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "query": "?shot=cover&seed=glassmere" },
+  { "name": "2-shop.jpg", "query": "?shot=shop&seed=glassmere" },
+  { "name": "3-dusk.jpg", "query": "?shot=dusk&seed=glassmere" },
+  { "name": "4-ledger.jpg", "query": "?shot=ledger&seed=glassmere" }
+]
