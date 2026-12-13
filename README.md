@@ -1,7 +1,8 @@
 # Glassmere
 
 [![make.fun · best-fishing-game-20261213-1200](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
-[![rank](https://make.fun/badge/best-fishing-game-20261213-1200/E-921/glassmere-fishing/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
+[![rank](https://make.fun/badge/best-fishing-game-20261213-1200/E-921/glassmere-fishing/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
+[![reward](https://make.fun/badge/best-fishing-game-20261213-1200/E-921/glassmere-fishing/reward.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
 
 Four spots, fourteen species, and Mabel's harbour dues to cover before dark. Glassmere is a cutaway lake: sky and hills above the waterline, the whole darkening column below it, so the fish on your line is never hidden. Mabel pins her order to the boathouse door each dawn (three Brass Perch, say, pays 46c extra), and the creel has to cover the order and the dues by 21:00 or the shortfall is yours.
 
