@@ -30,10 +30,10 @@ export function drawHud(ctx, g) {
   if (g.mode === 'charge') drawPower(ctx, g);
   if (g.mode === 'fight') drawTension(ctx, g);
   if (g.message && g.t < g.messageUntil) {
-    const w = Math.min(760, 40 + g.message.length * 8.6);
-    const ty = g.mode === 'fight' ? 182 : 66;
+    const w = Math.min(680, 36 + g.message.length * 8.2);
+    const ty = g.mode === 'fight' ? 188 : 66;
     panel(ctx, 512 - w / 2, ty, w, 40, 'rgba(20,38,46,0.92)');
-    text(ctx, g.message, 512, ty + 26, 17.5, PAPER, 600, 'center');
+    text(ctx, g.message, 512, ty + 27, 18.5, PAPER, 700, 'center');
   }
   if (g.mode === 'title') drawTitle(ctx, g);
   if (g.mode === 'caught') drawCaught(ctx, g);
@@ -48,15 +48,15 @@ export function drawHud(ctx, g) {
 
 function drawTopBar(ctx, g) {
   panel(ctx, 14, 12, 996, 46);
-  text(ctx, 'GLASSMERE', 30, 42, 21, GOLD, 700);
-  text(ctx, `Day ${g.day}`, 176, 42, 18, PAPER, 700);
-  text(ctx, `${clockLabel(g.clock)} ${daypart(g.clock)}`, 244, 42, 18, PAPER);
+  text(ctx, 'GLASSMERE', 30, 43, 23, GOLD, 700);
+  text(ctx, `Day ${g.day}`, 192, 42, 18, PAPER, 700);
+  text(ctx, `${clockLabel(g.clock)} ${daypart(g.clock)}`, 262, 42, 18, PAPER);
   text(ctx, g.weather.name, 400, 42, 18, PAPER_DIM);
   text(ctx, spotById[g.spot].name, 512, 42, 18, PAPER, 700);
   const worth = creelValue(g);
-  text(ctx, `caught ${g.creel.length}`, 700, 42, 18, PAPER);
-  text(ctx, `creel ${worth}c`, 812, 42, 18, worth >= g.dues ? '#9fd48a' : GOLD, 700);
-  text(ctx, `dues ${g.dues}c`, 916, 42, 18, worth >= g.dues ? '#9fd48a' : CORAL, 700);
+  text(ctx, `caught ${g.creel.length}`, 692, 43, 20, PAPER, 700);
+  text(ctx, `creel ${worth}c`, 806, 43, 20, worth >= g.dues ? '#9fd48a' : GOLD, 700);
+  text(ctx, `dues ${g.dues}c`, 912, 43, 20, worth >= g.dues ? '#9fd48a' : CORAL, 700);
   // Clock arc: how much light is left.
   const frac = clamp((g.clock - 340) / (1260 - 340), 0, 1);
   ctx.fillStyle = 'rgba(243,234,214,0.22)';
@@ -68,8 +68,8 @@ function drawTopBar(ctx, g) {
 function drawLedgerPanel(ctx, g) {
   const x = PANEL_X, w = W - PANEL_X - 12;
   panel(ctx, x, 12, w, H - 24, 'rgba(26,44,52,0.94)');
-  text(ctx, 'THE LEDGER', x + 18, 44, 19, GOLD, 700);
-  text(ctx, `${g.coins} coins in hand`, x + 18, 68, 15.5, PAPER);
+  text(ctx, 'THE LEDGER', x + 18, 45, 22, GOLD, 700);
+  text(ctx, `${g.coins} coins in hand`, x + 18, 70, 17, PAPER, 700);
   // Mabel's order.
   ctx.strokeStyle = 'rgba(243,234,214,0.3)';
   ctx.beginPath(); ctx.moveTo(x + 16, 82); ctx.lineTo(x + w - 16, 82); ctx.stroke();
@@ -77,30 +77,30 @@ function drawLedgerPanel(ctx, g) {
   text(ctx, 'MABEL\u2019S ORDER', x + 18, 106, 13.5, PAPER_DIM, 700);
   if (order) {
     const s = speciesById[order.species];
-    drawFishShape(ctx, s, x + 56, 140, 76, 1, Math.sin(g.t * 5), null);
-    text(ctx, `${order.need} ${s.name}`, x + 112, 134, 16.5, PAPER, 700);
+    drawFishShape(ctx, s, x + 66, 140, 88, 1, Math.sin(g.t * 5), null);
+    text(ctx, `${order.need} ${s.name}`, x + 116, 134, 18, PAPER, 700);
     text(ctx, `${order.have} of ${order.need} in the creel`, x + 112, 156, 14, order.done ? '#9fd48a' : PAPER_DIM);
     text(ctx, order.done ? `bonus ${order.bonus}c earned` : `pays ${order.bonus}c extra`, x + 112, 176, 14, GOLD);
   }
   // Today's creel, newest first: the counted catch, priced.
   ctx.beginPath(); ctx.moveTo(x + 16, 196); ctx.lineTo(x + w - 16, 196); ctx.stroke();
-  text(ctx, `TODAY\u2019S CREEL · ${g.creel.length} fish · ${creelValue(g)}c`, x + 18, 220, 13.5, PAPER_DIM, 700);
-  const rows = [...g.creel].reverse().slice(0, 9);
+  text(ctx, `TODAY\u2019S CREEL · ${g.creel.length} fish · ${creelValue(g)}c`, x + 18, 222, 15, GOLD, 700);
+  const rows = [...g.creel].reverse().slice(0, 7);
   if (!rows.length) text(ctx, 'empty; the lake is waiting', x + 18, 248, 15, PAPER_DIM);
   rows.forEach((c, i) => {
-    const y = 246 + i * 30;
+    const y = 250 + i * 34;
     const s = speciesById[c.species];
-    drawFishShape(ctx, s, x + 40, y - 5, 46, 1, Math.sin(g.t * 4 + i), null);
-    text(ctx, s.name, x + 70, y, 14.5, PAPER, 600);
-    text(ctx, `${c.kg.toFixed(2)} kg`, x + 70, y + 15, 12.5, PAPER_DIM);
-    text(ctx, `${c.value}c`, x + w - 18, y + 2, 15.5, GOLD, 700, 'right');
+    drawFishShape(ctx, s, x + 46, y - 6, 52, 1, Math.sin(g.t * 4 + i), null);
+    text(ctx, s.name, x + 82, y, 16, PAPER, 700);
+    text(ctx, `${c.kg.toFixed(2)} kg`, x + 82, y + 16, 13.5, PAPER_DIM);
+    text(ctx, `${c.value}c`, x + w - 18, y + 2, 17.5, GOLD, 700, 'right');
   });
   // Species log: what has ever been caught, and the best of each.
-  const logY = 540;
+  const logY = 556;
   ctx.beginPath(); ctx.moveTo(x + 16, logY - 22); ctx.lineTo(x + w - 16, logY - 22); ctx.stroke();
   const known = Object.keys(g.log).length;
-  text(ctx, `SPECIES LOG · ${known} of 14`, x + 18, logY, 13.5, PAPER_DIM, 700);
-  const entries = Object.entries(g.log).sort((a, b) => b[1].bestKg - a[1].bestKg).slice(0, 5);
+  text(ctx, `SPECIES LOG · ${known} of 14`, x + 18, logY, 15, GOLD, 700);
+  const entries = Object.entries(g.log).sort((a, b) => b[1].bestKg - a[1].bestKg).slice(0, 4);
   entries.forEach(([id, rec], i) => {
     const y = logY + 26 + i * 25;
     text(ctx, speciesById[id].name, x + 18, y, 14, PAPER);
@@ -123,13 +123,13 @@ function drawBottomBar(ctx, g) {
     const active = g.spot === spot.id;
     const locked = spot.unlock > 0 && !g.fallsPass;
     panel(ctx, x, y, w, h, active ? 'rgba(29,111,106,0.95)' : 'rgba(20,38,46,0.86)');
-    text(ctx, `${i + 1} ${spot.name}`, x + 12, y + 20, 15.5, locked ? PAPER_DIM : PAPER, 700);
+    text(ctx, `${i + 1} ${spot.name}`, x + 12, y + 20, 17, locked ? PAPER_DIM : PAPER, 700);
     text(ctx, locked ? `pass ${spot.unlock}c in the shop` : `${spot.depthM.toFixed(1)} m deep`, x + 12, y + 37, 12, PAPER_DIM);
   });
   // Bait selector and the one-line control reminder for the current mode.
   const bx = 716;
   panel(ctx, bx, H - 56, 294, 42);
-  text(ctx, `Q/E bait: ${baitOf(g).name}`, bx + 14, H - 36, 15.5, GOLD, 700);
+  text(ctx, `Q/E bait: ${baitOf(g).name}`, bx + 14, H - 36, 17, GOLD, 700);
   text(ctx, baitOf(g).note, bx + 14, H - 18, 12, PAPER_DIM);
   const hints = {
     idle: 'hold SPACE or mouse to charge the cast, release to throw · aim with the mouse',
@@ -181,11 +181,11 @@ function drawPower(ctx, g) {
 
 function drawTension(ctx, g) {
   const c = g.cast;
-  const x = 392, y = 112, w = 452, h = 30;
-  panel(ctx, x - 16, y - 40, w + 32, 96);
+  const x = 356, y = 112, w = 560, h = 34;
+  panel(ctx, x - 16, y - 42, w + 32, 106);
   const s = c.bite.species;
-  text(ctx, `${s.name} · ${c.bite.kg.toFixed(2)} kg`, x, y - 16, 17, PAPER, 700);
-  text(ctx, c.telegraph ? 'it is winding up — ease off!' : c.surging > 0 ? 'SURGE — let it run' : 'reel while it is green', x + w, y - 16, 15, c.telegraph || c.surging > 0 ? CORAL : PAPER_DIM, 700, 'right');
+  text(ctx, `${s.name} · ${c.bite.kg.toFixed(2)} kg · ${c.bite.cm} cm`, x, y - 15, 21, PAPER, 700);
+  text(ctx, c.telegraph ? 'EASE OFF!' : c.surging > 0 ? 'SURGE!' : 'REEL — GREEN', x + w, y - 15, 20, c.telegraph || c.surging > 0 ? CORAL : PAPER_DIM, 700, 'right');
   // Tension track with green/amber/red country.
   const zones = [[0, 0.55, '#5da85e'], [0.55, 0.82, GOLD], [0.82, 1.15, CORAL]];
   for (const [lo, hi, col] of zones) {
@@ -194,20 +194,23 @@ function drawTension(ctx, g) {
     ctx.beginPath(); ctx.roundRect(x + w * (lo / 1.15), y, w * ((hi - lo) / 1.15), h, 6); ctx.fill();
   }
   ctx.globalAlpha = 1;
+  text(ctx, 'REEL', x + w * 0.24, y + 24, 16.5, 'rgba(16,34,28,0.85)', 700, 'center');
+  text(ctx, 'EASE OFF', x + w * 0.6, y + 24, 16.5, 'rgba(52,38,10,0.9)', 700, 'center');
+  text(ctx, 'LINE PARTS', x + w * 0.855, y + 24, 16.5, 'rgba(255,244,224,0.95)', 700, 'center');
   const tx = x + w * clamp(c.tension / 1.15, 0, 1);
   ctx.fillStyle = '#fff8ea';
   ctx.beginPath();
   ctx.moveTo(tx, y - 7); ctx.lineTo(tx - 8, y - 19); ctx.lineTo(tx + 8, y - 19);
   ctx.closePath(); ctx.fill();
   ctx.fillRect(tx - 2, y - 4, 4, h + 8);
-  text(ctx, 'LINE TENSION', x, y + h + 20, 12.5, PAPER_DIM, 700);
+  text(ctx, 'LINE TENSION', x, y + h + 21, 13.5, PAPER_DIM, 700);
   // Distance and stamina: how far, how tired.
-  text(ctx, `distance ${Math.round(c.dist * 38)} m`, x + 150, y + h + 20, 13.5, PAPER);
+  text(ctx, `distance ${Math.round(c.dist * 38)} m`, x + 142, y + h + 21, 15, PAPER, 700);
   ctx.fillStyle = 'rgba(243,234,214,0.25)';
-  ctx.fillRect(x + 290, y + h + 9, 150, 9);
+  ctx.fillRect(x + 268, y + h + 10, 104, 10);
   ctx.fillStyle = TEAL;
-  ctx.fillRect(x + 290, y + h + 9, 150 * clamp(1 - c.stamina / 1.9, 0, 1), 9);
-  text(ctx, 'tiring', x + 448, y + h + 20, 13, PAPER_DIM);
+  ctx.fillRect(x + 268, y + h + 10, 104 * clamp(1 - c.stamina / 1.9, 0, 1), 10);
+  text(ctx, 'fish tiring', x + w, y + h + 21, 14, PAPER_DIM, 700, 'right');
 }
 
 function drawTitle(ctx, g) {
@@ -238,22 +241,32 @@ function drawCaught(ctx, g) {
   const c = g.lastCatch;
   if (!c) return;
   const s = speciesById[c.species];
-  panel(ctx, 262, 196, 500, 330, 'rgba(24,42,50,0.96)');
-  text(ctx, c.isFirst ? 'NEW SPECIES FOR THE LOG' : c.isRecord ? 'A PERSONAL BEST' : 'IN THE CREEL', 512, 240, 16, GOLD, 700, 'center');
-  drawFishShape(ctx, s, 512, 330, 330, 1, Math.sin(g.t * 6) * 0.7, null);
-  text(ctx, s.name, 512, 432, 34, PAPER, 700, 'center');
-  text(ctx, `${c.kg.toFixed(2)} kg · ${c.cm} cm · worth ${c.value} coins`, 512, 466, 19, PAPER_DIM, 600, 'center');
+  panel(ctx, 202, 138, 620, 424, 'rgba(24,42,50,0.96)');
+  text(ctx, c.isFirst ? 'NEW SPECIES FOR THE LOG' : c.isRecord ? 'A PERSONAL BEST' : 'IN THE CREEL', 512, 188, 21, GOLD, 700, 'center');
+  // Splash crown and droplets: the catch lands with weight you can see.
+  ctx.strokeStyle = 'rgba(240,250,250,0.85)'; ctx.lineWidth = 3;
+  for (const [dx, dy, r] of [[-190, 96, 44], [0, 118, 62], [190, 96, 44]]) {
+    ctx.beginPath(); ctx.ellipse(512 + dx, 300 + dy, r, r * 0.24, 0, 0, 7); ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(240,250,250,0.95)';
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * Math.PI * 2;
+    ctx.beginPath(); ctx.arc(512 + Math.cos(a) * (150 + (i % 5) * 26), 300 + Math.sin(a) * (58 + (i % 4) * 16), 3.4, 0, 7); ctx.fill();
+  }
+  drawFishShape(ctx, s, 512, 302, 402, 1, Math.sin(g.t * 6) * 0.7, null);
+  text(ctx, s.name, 512, 462, 44, PAPER, 700, 'center');
+  text(ctx, `${c.kg.toFixed(2)} kg · ${c.cm} cm · worth ${c.value} coins`, 512, 500, 23, GOLD, 700, 'center');
   const orderNote = g.order && g.order.species === c.species
     ? (g.order.done ? 'That fills Mabel\u2019s order.' : `Mabel\u2019s order: ${g.order.have} of ${g.order.need}.`)
     : `Creel now ${creelValue(g)}c against ${g.dues}c dues.`;
-  text(ctx, orderNote, 512, 496, 16.5, GOLD, 600, 'center');
+  text(ctx, orderNote, 512, 534, 18.5, PAPER, 700, 'center');
 }
 
 function drawShop(ctx, g) {
   ctx.fillStyle = 'rgba(12,26,34,0.55)';
   ctx.fillRect(0, 0, 1024, H);
   panel(ctx, 172, 92, 680, 620, 'rgba(24,42,50,0.97)');
-  text(ctx, 'MABEL\u2019S TACKLE SHELF', 512, 140, 30, GOLD, 700, 'center');
+  text(ctx, 'MABEL\u2019S TACKLE SHELF', 512, 142, 38, GOLD, 700, 'center');
   text(ctx, `${g.coins} coins in hand · creel worth ${creelValue(g)}c · dues ${g.dues}c at dark`, 512, 168, 16, PAPER_DIM, 600, 'center');
   const rows = shopRows(g);
   g.shopRowRects = [];
@@ -261,9 +274,9 @@ function drawShop(ctx, g) {
     const y = 192 + i * 46;
     const afford = g.coins >= row.price && !row.owned;
     panel(ctx, 204, y, 616, 40, row.owned ? 'rgba(29,111,106,0.5)' : 'rgba(243,234,214,0.07)');
-    text(ctx, row.name, 224, y + 26, 17.5, row.owned ? PAPER_DIM : PAPER, 700);
-    text(ctx, row.note, 452, y + 26, 14, PAPER_DIM);
-    text(ctx, row.owned ? 'owned' : `${row.price}c`, 800, y + 26, 17, row.owned ? '#9fd48a' : afford ? GOLD : CORAL, 700, 'right');
+    text(ctx, row.name, 224, y + 28, 21, row.owned ? PAPER_DIM : PAPER, 700);
+    text(ctx, row.note, 452, y + 28, 16, PAPER_DIM);
+    text(ctx, row.owned ? 'owned' : `${row.price}c`, 800, y + 28, 21, row.owned ? '#9fd48a' : afford ? GOLD : CORAL, 700, 'right');
     g.shopRowRects.push({ row, x: 204, y, w: 616, h: 40 });
   });
   if (!rows.length) text(ctx, 'The shelf is bare. You own the lake now.', 512, 300, 18, PAPER, 600, 'center');
@@ -295,7 +308,7 @@ function drawDayLedger(ctx, g) {
   });
   if (s.best) {
     const bs = speciesById[s.best.species];
-    drawFishShape(ctx, bs, 412, 552, 170, 1, Math.sin(g.t * 5), null);
+    drawFishShape(ctx, bs, 412, 552, 230, 1, Math.sin(g.t * 5), null);
     text(ctx, `best of the day: ${bs.name}, ${s.best.kg.toFixed(2)} kg`, 512, 606, 16, PAPER, 600, 'center');
   } else {
     text(ctx, 'An empty creel. Mabel says the lake owes you one.', 512, 560, 16.5, PAPER, 600, 'center');
